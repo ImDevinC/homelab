@@ -134,3 +134,16 @@ spec:
         app.kubernetes.io/part-of: minions
       name: oidc-config
       namespace: minions
+---
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: workflow-discord-token
+  namespace: minions
+spec:
+  encryptedData:
+    WORKFLOW_DISCORD_TOKEN: AgBatfpoB7ulgBtlUzORRLxa6O/6hN3nQ3lMlRb5wshCpb5QgMu8ytoFj/+6TBkuI3fhFBoTyVLV1poHMDhDSvKchdJq8/ecHo5/62pHnUNft5mTOTUz7AsCNHt+LP+JmMaEMHYQfAgosDnIKY7f8LY4KCpWYsQZeM/AwO0jRnK/zwKTGVG96ynGZ4UPlIY4YoDga08XplpbEzV5nRlKGFZaUPig/18OCky1BihWgCuT0oIEBFxoh57a7xeGyVzlHf5WNp5JUiGJaANZjytVNwHhcyVEu2FIXYM9X7PvbIPQVyTijYb/2NB6sClL3M5swiUqNc3XTLg8fSyL5LdFzaDuQ7O1BqzHiPpefDEom7/5+ym1a1Sgqp+TnO9Kdj5DUU2jd6bUMgsc91nZbitgivqSWSpvrdTeL9+ShbJrI3Y3PqkWRACxn0Jh9PWBSL/sl2jo+i2NMtyDE9LVlFMfJN28khXATUB/xBj0K1J/cWs0i9ev02aTJNCoiYiHs5BuTFjTsgtMKcjvfhn2NndoD547q/BZjl7VjzaBkRJ+rWdd1tVQjqIxXkIRBR8JPEEikb/d7UedMnmc/ZO265Pw8ZcUAmrTUTypL8hDEC+7+7ynUOSUBFVyaXLMaz+/A4kOxYnGEauru+Iil98K2PgNb+5b0eVQlJ7NaICmOaQBGSAD9TLT7Mc5ububvWzm24oT2HQfV16HS3TehueywLq0LA3sSNkb35xMOIRd+sPjO3cI4ffgmZiywDSNMNlryjBL5Tu43yBO04gpF/eqfMyWpfDt
+  template:
+    metadata:
+      name: workflow-discord-token
+      namespace: minions

@@ -108,6 +108,8 @@ spec:
                 name: minions-github-app
             - configMapRef:
                 name: orchestrator-config
+            - secretRef:
+                name: workflow-discord-token
           resources:
             requests:
               cpu: 100m
@@ -220,6 +222,8 @@ spec:
                 name: minions-llm-keys
             - configMapRef:
                 name: discord-bot-config
+            - secretRef:
+                name: workflow-discord-token
           resources:
             requests:
               cpu: 50m
