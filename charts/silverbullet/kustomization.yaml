@@ -13,4 +13,4 @@ resources:
   - scaledobject.yaml
 images:
   - name: ghcr.io/silverbulletmd/silverbullet
-    newTag: 2.12.1
+    newTag: 3.0.1
