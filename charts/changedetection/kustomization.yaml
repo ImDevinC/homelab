@@ -8,4 +8,4 @@ resources:
   - httproute.yaml
 images:
   - name: ghcr.io/dgtlmoon/changedetection.io
-    newTag: 0.70.3
+    newTag: 0.71.1
