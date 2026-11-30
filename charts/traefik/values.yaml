@@ -1,7 +1,5 @@
 additionalArguments:
   - "--api.insecure"
-image:
-  tag: "v3.6.13"
 log:
   format: json
   level: INFO
