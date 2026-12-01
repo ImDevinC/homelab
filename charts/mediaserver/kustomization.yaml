@@ -49,7 +49,7 @@ images:
   - name: ghcr.io/flaresolverr/flaresolverr
     newTag: v3.5.2
   - name: ghcr.io/calibrain/shelfmark
-    newTag: v1.7.2
+    newTag: v1.8.0
   - name: ghcr.io/bookorbit/bookorbit
     newTag: 3.11.0
   - name: ghcr.io/haveagitgat/tdarr
