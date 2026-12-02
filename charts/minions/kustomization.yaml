@@ -6,6 +6,7 @@ resources:
   - interceptorroute.yaml
   - sealed.yaml
   - httproute.yaml
+  - public-httproute.yaml
   - scaledobject.yaml
   - rbac.yaml
   - configmap.yaml

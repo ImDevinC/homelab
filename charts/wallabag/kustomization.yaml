@@ -9,6 +9,7 @@ helmCharts:
     valuesFile: values.yaml
 namespace: wallabag
 resources:
+  - httproute.yaml
   - tagger.yaml
   - sealed.yaml
 patches:

@@ -4,6 +4,7 @@ namespace: dnd-proxy
 resources:
   - deployment.yaml
   - interceptorroute.yaml
+  - httproute.yaml
   - namespace.yaml
   - service.yaml
   - scaledobject.yaml
