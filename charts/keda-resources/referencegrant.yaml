@@ -37,15 +37,6 @@ spec:
       namespace: gift-tracker
     - group: gateway.networking.k8s.io
       kind: HTTPRoute
-      namespace: legoai
-    - group: gateway.networking.k8s.io
-      kind: HTTPRoute
-      namespace: macro-track
-    - group: gateway.networking.k8s.io
-      kind: HTTPRoute
-      namespace: tokenizer
-    - group: gateway.networking.k8s.io
-      kind: HTTPRoute
       namespace: minions
     - group: gateway.networking.k8s.io
       kind: HTTPRoute
