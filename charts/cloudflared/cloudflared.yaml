@@ -99,36 +99,35 @@ data:
     # from the internet to cloudflared, run `cloudflared tunnel route dns <tunnel> <hostname>`.
     # E.g. `cloudflared tunnel route dns example-tunnel tunnel.example.com`.
     ingress:
-    # The first rule proxies traffic to the httpbin sample Service defined in app.yaml
     - hostname: homeassistant.imdevinc.com
-      service: http://homeassistant-home-assistant.homeassistant:8123
+      service: http://traefik.traefik.svc.cluster.local:8090
     - hostname: couchdb.imdevinc.com
-      service: http://couchdb-svc-couchdb.couchdb:5984
+      service: http://traefik.traefik.svc.cluster.local:8090
     - hostname: wallabag.imdevinc.com
-      service: http://wallabag.wallabag:80
+      service: http://traefik.traefik.svc.cluster.local:8090
     - hostname: lego.imdevinc.com
-      service: http://keda-add-ons-http-interceptor-proxy.keda.svc.cluster.local:8080
+      service: http://traefik.traefik.svc.cluster.local:8090
     - hostname: umami.imdevinc.com
-      service: http://umami.umami:3000
+      service: http://traefik.traefik.svc.cluster.local:8090
     - hostname: macrotrack.imdevinc.com
-      service: http://keda-add-ons-http-interceptor-proxy.keda.svc.cluster.local:8080
+      service: http://traefik.traefik.svc.cluster.local:8090
     - hostname: minions.imdevinc.com
-      service: http://github-webhook.minions.svc.cluster.local:8080
+      service: http://traefik.traefik.svc.cluster.local:8090
     - hostname: prs.imdevinc.com
       service: http://traefik.traefik.svc.cluster.local:8090
     - hostname: tokenizer.imdevinc.com
-      service: http://keda-add-ons-http-interceptor-proxy.keda.svc.cluster.local:8080
+      service: http://traefik.traefik.svc.cluster.local:8090
     - hostname: dnd.imdevinc.com
-      service: http://keda-add-ons-http-interceptor-proxy.keda.svc.cluster.local:8080
+      service: http://traefik.traefik.svc.cluster.local:8090
     - hostname: thf-triggers.imdevinc.com
-      service: http://thf-triggers.thf-triggers.svc.cluster.local:8080
+      service: http://traefik.traefik.svc.cluster.local:8090
     - hostname: awaybound.imdevinc.com
       service: http://traefik.traefik.svc.cluster.local:8090
     - hostname: thf-triggers-dev.imdevinc.com
-      service: http://thf-triggers.thf-triggers-dev.svc.cluster.local:8080
+      service: http://traefik.traefik.svc.cluster.local:8090
     - hostname: gifts.imdevinc.com
-      service: http://keda-add-ons-http-interceptor-proxy.keda.svc.cluster.local:8080
+      service: http://traefik.traefik.svc.cluster.local:8090
     - hostname: wakapi.imdevinc.com
-      service: http://wakapi.wakapi.svc.cluster.local:3000
+      service: http://traefik.traefik.svc.cluster.local:8090
     # This rule matches any traffic which didn't match a previous rule, and responds with HTTP 404.
     - service: http_status:404
