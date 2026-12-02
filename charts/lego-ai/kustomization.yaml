@@ -4,6 +4,7 @@ namespace: legoai
 resources:
   - manifest.yaml
   - interceptorroute.yaml
+  - httproute.yaml
   - scaledobject.yaml
 images:
   - name: ghcr.io/imdevinc/lego-ai

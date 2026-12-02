@@ -1,0 +1,15 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: github-webhook-public
+spec:
+  parentRefs:
+    - name: traefik-gateway
+      namespace: traefik
+      sectionName: cloudflared
+  hostnames:
+    - minions.imdevinc.com
+  rules:
+    - backendRefs:
+        - name: github-webhook
+          port: 8080

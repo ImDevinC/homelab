@@ -9,5 +9,6 @@ helmCharts:
     valuesFile: values.yaml
 namespace: couchdb
 resources:
+  - httproute.yaml
   - kubeseal.yaml
   - schedule.yaml
