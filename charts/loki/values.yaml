@@ -4,6 +4,28 @@ loki:
     requests:
       cpu: 10m
       memory: 512Mi
+  config:
+    ruler:
+      storage:
+        type: local
+        local:
+          directory: /rules
+      rule_path: /tmp/loki-rules
+      alertmanager_url: http://alertmanager-operated.monitoring.svc.cluster.local:9093
+      ring:
+        kvstore:
+          store: inmemory
+  alerting_groups:
+    - name: thf-triggers
+      rules:
+        - alert: ThfTriggersErrorLogs
+          expr: >-
+            sum(count_over_time({namespace="thf-triggers",container="thf-triggers"} | json | level="ERROR" | (message!="could not find a unique discussion thread for adventure" or adventure_title!="Intro Game") | __error__="" [5m])) > 0
+          labels:
+            severity: warning
+          annotations:
+            summary: thf-triggers logged an ERROR
+            description: Check thf-triggers logs in Grafana for the error.
 promtail:
   resources:
     requests:
