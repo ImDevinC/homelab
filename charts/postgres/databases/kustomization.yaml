@@ -2,18 +2,14 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: postgres
 resources:
-  - immich.yaml
   - bookorbit.yaml
   - dawarich.yaml
+  - events.yaml
+  - lorekeeper.yaml
   - mcphub.yaml
   - minions.yaml
   - paperless.yaml
+  - pr-queue.yaml
   - sure.yaml
   - umami.yaml
-  - pr-queue.yaml
-  - lorekeeper.yaml
-  - thf-triggers.yaml
-  - thf-triggers-dev.yaml
   - wakapi.yaml
-  - events.yaml
-  - awaybound.yaml
