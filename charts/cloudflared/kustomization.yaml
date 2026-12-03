@@ -7,4 +7,4 @@ resources:
   - podMonitor.yaml
 images:
   - name: cloudflare/cloudflared
-    newTag: 2025.11.1
+    newTag: 2026.12.0
