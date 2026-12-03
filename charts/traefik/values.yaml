@@ -48,6 +48,10 @@ service:
     metallb.io/allow-shared-ip: main-entry
   spec:
     externalTrafficPolicy: Local
+  additionalServices:
+    tunnel:
+      spec:
+        type: ClusterIP
 ports:
   websecure:
     http:
@@ -64,6 +68,7 @@ ports:
     port: 8090
     expose:
       default: true
+      tunnel: true
     exposedPort: 8090
     protocol: TCP
     http:
