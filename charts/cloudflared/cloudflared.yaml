@@ -25,7 +25,7 @@ spec:
             - run
           env:
             - name: TUNNEL_LOGLEVEL
-              value: debug
+              value: info
             - name: TUNNEL_METRICS
               value: 0.0.0.0:9100
           ports:
