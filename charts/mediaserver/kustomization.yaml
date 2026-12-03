@@ -31,7 +31,7 @@ images:
   - name: ghcr.io/onedr0p/exportarr
     newTag: v2.3.0
   - name: docker.io/linuxserver/plex
-    newTag: 1.43.5
+    newTag: 1.43.6
   - name: ghcr.io/seerr-team/seerr
     newTag: v3.5.2
   - name: docker.io/linuxserver/sonarr
@@ -53,9 +53,9 @@ images:
   - name: ghcr.io/bookorbit/bookorbit
     newTag: 3.11.0
   - name: ghcr.io/haveagitgat/tdarr
-    newTag: 3.10.00
+    newTag: 3.11.00
   - name: ghcr.io/haveagitgat/tdarr_node
-    newTag: 3.10.00
+    newTag: 3.11.00
 replicas:
   - name: codex
     count: 0
