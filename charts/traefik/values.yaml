@@ -67,7 +67,7 @@ ports:
   cloudflared:
     port: 8090
     expose:
-      default: true
+      default: false
       tunnel: true
     exposedPort: 8090
     protocol: TCP
