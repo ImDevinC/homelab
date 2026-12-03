@@ -5,3 +5,6 @@ resources:
   - cloudflared.yaml
   - kubeseal.yaml
   - podMonitor.yaml
+images:
+  - name: cloudflare/cloudflared
+    newTag: 2025.7.0
