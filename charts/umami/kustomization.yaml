@@ -7,4 +7,4 @@ resources:
   - sealed.yaml
 images:
   - name: ghcr.io/umami-software/umami
-    newTag: 3.5.0
+    newTag: 3.5.1
