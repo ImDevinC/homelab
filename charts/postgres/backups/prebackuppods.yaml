@@ -1,0 +1,143 @@
+# K8up uses the container name in the archive path. Keep it unique per database.
+apiVersion: k8up.io/v1
+kind: PreBackupPod
+metadata:
+  name: pg-dump-bookorbit
+  labels:
+    backup: postgres
+spec:
+  backupCommand: pg_dump --format=custom --no-password --dbname=bookorbit
+  pod:
+    spec:
+      containers:
+        - name: bookorbit
+---
+apiVersion: k8up.io/v1
+kind: PreBackupPod
+metadata:
+  name: pg-dump-dawarich
+  labels:
+    backup: postgres
+spec:
+  backupCommand: pg_dump --format=custom --no-password --dbname=dawarich
+  pod:
+    spec:
+      containers:
+        - name: dawarich
+---
+apiVersion: k8up.io/v1
+kind: PreBackupPod
+metadata:
+  name: pg-dump-events
+  labels:
+    backup: postgres
+spec:
+  backupCommand: pg_dump --format=custom --no-password --dbname=events
+  pod:
+    spec:
+      containers:
+        - name: events
+---
+apiVersion: k8up.io/v1
+kind: PreBackupPod
+metadata:
+  name: pg-dump-lorekeeper
+  labels:
+    backup: postgres
+spec:
+  backupCommand: pg_dump --format=custom --no-password --dbname=lorekeeper
+  pod:
+    spec:
+      containers:
+        - name: lorekeeper
+---
+apiVersion: k8up.io/v1
+kind: PreBackupPod
+metadata:
+  name: pg-dump-mcphub
+  labels:
+    backup: postgres
+spec:
+  backupCommand: pg_dump --format=custom --no-password --dbname=mcphub
+  pod:
+    spec:
+      containers:
+        - name: mcphub
+---
+apiVersion: k8up.io/v1
+kind: PreBackupPod
+metadata:
+  name: pg-dump-minions
+  labels:
+    backup: postgres
+spec:
+  backupCommand: pg_dump --format=custom --no-password --dbname=minions
+  pod:
+    spec:
+      containers:
+        - name: minions
+---
+apiVersion: k8up.io/v1
+kind: PreBackupPod
+metadata:
+  name: pg-dump-paperless
+  labels:
+    backup: postgres
+spec:
+  backupCommand: pg_dump --format=custom --no-password --dbname=paperless
+  pod:
+    spec:
+      containers:
+        - name: paperless
+---
+apiVersion: k8up.io/v1
+kind: PreBackupPod
+metadata:
+  name: pg-dump-pr-queue
+  labels:
+    backup: postgres
+spec:
+  backupCommand: pg_dump --format=custom --no-password --dbname=pr-queue
+  pod:
+    spec:
+      containers:
+        - name: pr-queue
+---
+apiVersion: k8up.io/v1
+kind: PreBackupPod
+metadata:
+  name: pg-dump-sure
+  labels:
+    backup: postgres
+spec:
+  backupCommand: pg_dump --format=custom --no-password --dbname=sure
+  pod:
+    spec:
+      containers:
+        - name: sure
+---
+apiVersion: k8up.io/v1
+kind: PreBackupPod
+metadata:
+  name: pg-dump-umami
+  labels:
+    backup: postgres
+spec:
+  backupCommand: pg_dump --format=custom --no-password --dbname=umami
+  pod:
+    spec:
+      containers:
+        - name: umami
+---
+apiVersion: k8up.io/v1
+kind: PreBackupPod
+metadata:
+  name: pg-dump-wakapi
+  labels:
+    backup: postgres
+spec:
+  backupCommand: pg_dump --format=custom --no-password --dbname=wakapi
+  pod:
+    spec:
+      containers:
+        - name: wakapi

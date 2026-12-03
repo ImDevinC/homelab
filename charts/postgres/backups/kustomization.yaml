@@ -1,0 +1,60 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: postgres
+resources:
+  - database-role.yaml
+  - prebackuppods.yaml
+  - schedule.yaml
+  - sealedsecret.yaml
+patches:
+  - target:
+      group: k8up.io
+      version: v1
+      kind: PreBackupPod
+    patch: |-
+      - op: add
+        path: /spec/fileExtension
+        value: .dump
+      - op: add
+        path: /spec/pod/spec/automountServiceAccountToken
+        value: false
+      - op: add
+        path: /spec/pod/spec/volumes
+        value:
+          - name: postgres-ca
+            secret:
+              secretName: postgres-ca
+              items:
+                - key: ca.crt
+                  path: ca.crt
+      - op: add
+        path: /spec/pod/spec/containers/0/image
+        value: postgres:18-alpine
+      - op: add
+        path: /spec/pod/spec/containers/0/command
+        value: ["sleep", "infinity"]
+      - op: add
+        path: /spec/pod/spec/containers/0/volumeMounts
+        value:
+          - name: postgres-ca
+            mountPath: /etc/postgres-ca
+            readOnly: true
+      - op: add
+        path: /spec/pod/spec/containers/0/env
+        value:
+          - name: PGHOST
+            value: postgres-rw.postgres.svc
+          - name: PGSSLMODE
+            value: verify-full
+          - name: PGSSLROOTCERT
+            value: /etc/postgres-ca/ca.crt
+          - name: PGUSER
+            valueFrom:
+              secretKeyRef:
+                name: postgres-backup-credentials
+                key: username
+          - name: PGPASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: postgres-backup-credentials
+                key: password
