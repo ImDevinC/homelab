@@ -7,7 +7,6 @@ spec:
     name: postgres
   name: postgres-backup
   login: true
-  superuser: false
   # Include rows protected by row-level security in each dump.
   bypassrls: true
   inRoles:
