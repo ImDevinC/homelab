@@ -22,6 +22,9 @@ spec:
       namespace: readr
     - group: gateway.networking.k8s.io
       kind: HTTPRoute
+      namespace: redis
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
       namespace: silverbullet
     - group: gateway.networking.k8s.io
       kind: HTTPRoute
