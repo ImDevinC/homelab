@@ -1,0 +1,14 @@
+apiVersion: http.keda.sh/v1beta1
+kind: InterceptorRoute
+metadata:
+  name: transmission
+spec:
+  target:
+    service: transmission
+    port: 9091
+  rules:
+    - hosts:
+        - transmission.int.imdevinc.com
+  scalingMetric:
+    concurrency:
+      targetValue: 10000

@@ -1,0 +1,14 @@
+apiVersion: http.keda.sh/v1beta1
+kind: InterceptorRoute
+metadata:
+  name: redisinsight
+spec:
+  target:
+    service: redisinsight
+    port: 5540
+  rules:
+    - hosts:
+        - redisinsight.int.imdevinc.com
+  scalingMetric:
+    concurrency:
+      targetValue: 10000
