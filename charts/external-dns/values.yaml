@@ -5,19 +5,38 @@ sources:
   - gateway-httproute
 policy: sync
 provider:
-  name: pihole
-env:
-  - name: EXTERNAL_DNS_PIHOLE_SERVER
-    value: http://192.168.1.249
-  - name: EXTERNAL_DNS_PIHOLE_API_VERSION
-    value: "6"
-  - name: EXTERNAL_DNS_PIHOLE_PASSWORD
-    valueFrom:
-      secretKeyRef:
-        name: pihole-password
-        key: EXTERNAL_DNS_PIHOLE_PASSWORD
+  name: webhook
+  webhook:
+    image:
+      repository: ghcr.io/home-operations/external-dns-unifi-webhook
+      tag: main
+    env:
+      - name: UNIFI_HOST
+        value: https://192.168.1.1
+      - name: UNIFI_API_KEY
+        valueFrom:
+          secretKeyRef:
+            name: unifi-dns-secret
+            key: UNIFI_API_KEY
+    livenessProbe:
+      httpGet:
+        path: /healthz
+        port: http-webhook
+      initialDelaySeconds: 10
+      timeoutSeconds: 5
+    readinessProbe:
+      httpGet:
+        path: /readyz
+        port: http-webhook
+      initialDelaySeconds: 10
+      timeoutSeconds: 5
+triggerLoopOnEvent: true
+txtOwnerId: main
+txtOwnerPrefix: k8s.main.%{record_type}-
 resources:
   requests:
     cpu: 10m
     memory: 128Mi
 priorityClassName: important
+serviceMonitor:
+  enabled: true
