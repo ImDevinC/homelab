@@ -46,6 +46,8 @@ gateway:
 service:
   annotations:
     metallb.io/allow-shared-ip: main-entry
+    metallb.io/address-pool: homelab-pool
+    metallb.io/loadBalancerIPs: 10.10.50.68
   spec:
     externalTrafficPolicy: Local
   additionalServices:
