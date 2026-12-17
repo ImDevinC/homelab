@@ -5,11 +5,11 @@ metadata:
   labels:
     app: comfyui
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   selector:
     app: comfyui
   ports:
-  - port: 8188
-    targetPort: 8188
-    protocol: TCP
-    name: http
+    - port: 8188
+      targetPort: 8188
+      protocol: TCP
+      name: http
