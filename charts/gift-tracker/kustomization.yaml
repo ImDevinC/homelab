@@ -10,4 +10,4 @@ resources:
   - scaledobject.yaml
 images:
   - name: ghcr.io/imdevinc/gift-tracker
-    newTag: 0.10.1
+    newTag: 0.10.2
