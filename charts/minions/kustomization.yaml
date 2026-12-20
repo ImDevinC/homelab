@@ -14,7 +14,7 @@ resources:
   - pvc.yaml
 images:
   - name: ghcr.io/imdevinc/minions/orchestrator
-    newTag: v1.26.0
+    newTag: v1.26.1
   - name: ghcr.io/imdevinc/minions/discord-bot
     newTag: bot-v1.13.1
   - name: ghcr.io/imdevinc/minions/control-panel
