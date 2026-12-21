@@ -11,6 +11,6 @@ resources:
   - insights-scaledobject.yaml
 images:
   - name: redis
-    newTag: 8.12.0
+    newTag: 8.12.2
   - name: redis/redisinsight
-    newTag: 3.10.2
+    newTag: 3.12.0

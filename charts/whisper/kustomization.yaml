@@ -11,8 +11,8 @@ resources:
   - scaledobject.yaml
 images:
   - name: rhasspy/wyoming-whisper
-    newTag: 3.9.1
+    newTag: 3.13.0
   - name: rhasspy/wyoming-piper
-    newTag: 2.5.4
+    newTag: 2.5.7
   - name: hwdsl2/whisper-server
     newTag: cuda
