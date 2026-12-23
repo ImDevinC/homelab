@@ -7,7 +7,7 @@ spec:
     apiVersion: apps/v1
     kind: StatefulSet
     name: openweb-ui-open-webui
-  minReplicaCount: 0
+  minReplicaCount: 1
   maxReplicaCount: 1
   cooldownPeriod: 600
   triggers:
