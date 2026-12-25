@@ -25,10 +25,20 @@ spec:
               imagePullPolicy: IfNotPresent
               name: plex-off-deck
               command: [/bin/bash]
-              args: ["-c", "curl -sLO https://raw.githubusercontent.com/blacktwin/JBOPS/5af2e6a7ae448ecfc43144664c9d127ef6d59ba5/utility/off_deck.py && pip install requests plexapi && python off_deck.py --playlists Bedtime"]
+              args:
+                - -c
+                - |
+                  pip install requests plexapi &&
+                    exec python /opt/off-deck/off_deck.py --playlists Bedtime
               volumeMounts:
-                - mountPath: /root/.config/plexapi
+                - mountPath: /root/.config/plexapi/config.ini
                   name: off-deck-config
+                  subPath: config.ini
+                  readOnly: true
+                - mountPath: /opt/off-deck/off_deck.py
+                  name: off-deck-config
+                  subPath: off_deck.py
+                  readOnly: true
           volumes:
             - name: off-deck-config
               configMap:
