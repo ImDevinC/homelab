@@ -28,27 +28,17 @@ spec:
               args:
                 - -c
                 - |
-                  url=https://raw.githubusercontent.com/blacktwin/JBOPS/5af2e6a7ae448ecfc43144664c9d127ef6d59ba5/utility/off_deck.py
-                  sha256=a45145ffec71d8c940879a8ddcd526fb9a605676788c895987e09cd349424e0b
-
-                  for attempt in 1 2 3; do
-                    if curl -fsSL --connect-timeout 10 --max-time 30 -o off_deck.py "$url" &&
-                      printf '%s  off_deck.py\n' "$sha256" | sha256sum --check --quiet; then
-                      pip install requests plexapi || exit $?
-                      exec python off_deck.py --playlists Bedtime
-                    fi
-
-                    printf 'off-deck: download or checksum failed (attempt %s/3)\n' "$attempt" >&2
-                    if [ "$attempt" -lt 3 ]; then
-                      sleep "$((attempt * 2))"
-                    fi
-                  done
-
-                  printf 'off-deck: could not download a verified script after 3 attempts\n' >&2
-                  exit 1
+                  pip install requests plexapi &&
+                    exec python /opt/off-deck/off_deck.py --playlists Bedtime
               volumeMounts:
-                - mountPath: /root/.config/plexapi
+                - mountPath: /root/.config/plexapi/config.ini
                   name: off-deck-config
+                  subPath: config.ini
+                  readOnly: true
+                - mountPath: /opt/off-deck/off_deck.py
+                  name: off-deck-config
+                  subPath: off_deck.py
+                  readOnly: true
           volumes:
             - name: off-deck-config
               configMap:
