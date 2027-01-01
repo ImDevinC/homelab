@@ -9,4 +9,4 @@ resources:
   - exporter.yaml
 images:
   - name: homeylab/tdarr-exporter
-    newTag: 3.1.0
+    newTag: 3.1.1

@@ -15,8 +15,8 @@ resources:
   - zwave.yaml
 images:
   - name: ghcr.io/home-assistant/home-assistant
-    newTag: 2026.12.3
+    newTag: 2026.12.4
   - name: docker.io/zwavejs/zwave-js-ui
-    newTag: 11.28.1
+    newTag: 11.29.0
   - name: ghcr.io/esphome/esphome
-    newTag: 2026.12.1
+    newTag: 2026.12.3
